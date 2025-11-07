@@ -61,7 +61,7 @@ export default function AllReviews({ user }) {
   };
 
   const renderStars = (rating) => {
-    return "⭐".repeat(Math.round(rating));
+    return "".repeat(Math.round(rating));
   };
 
   // Filter reviews based on current filter

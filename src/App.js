@@ -14,13 +14,12 @@ import MyReviews from "./components/ReviewPage";
 import Dashboard from "./components/Dashboard";
 
 // Pages
-import Home from "./pages/Home";
-import About from "./pages/About";
+import Home from "./components/Home";
+import About from "./components/About";
 
-// Bootstrap CSS and Icons
+// Bootstrap CSS and JS
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
-//import "bootstrap-icons/font/bootstrap-icons.css";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -31,22 +30,21 @@ function App() {
       setUser(currentUser);
       setLoading(false);
     });
-    
     return () => unsubscribe();
   }, []);
 
   const handleAuthSuccess = () => {
-    // This will trigger the onAuthStateChanged listener
+    // Triggered after successful auth
   };
 
   if (loading) {
     return (
       <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
         <div className="text-center">
-          <div className="spinner-border text-primary mb-3" style={{width: '3rem', height: '3rem'}}>
+          <div className="spinner-border text-primary mb-3" style={{ width: '3rem', height: '3rem' }}>
             <span className="visually-hidden">Loading...</span>
           </div>
-          <h5>Loading Foodie Reviews...</h5>
+          <h5>Loading foods places...</h5>
         </div>
       </div>
     );
@@ -54,83 +52,103 @@ function App() {
 
   return (
     <Router>
-      <div className="App">
-        {user && <Navbar user={user} />}
-        
-        <main className={user ? "" : "auth-layout"}>
+      {user && (
+        // Wrap your layout with flex container
+        <div className="d-flex" style={{ height: '100vh' }}>
+          {/* Sidebar Navigation */}
+          <Navbar user={user} />
+
+          {/* Main Content Area, takes remaining space */}
+          <div className="flex-fill" style={{ overflowY: 'auto' }}>
+            <Routes>
+              {/* Public Routes */}
+              <Route
+                path="/auth"
+                element={
+                  user ? <Navigate to="/dashboard" /> : <Auth onAuthSuccess={handleAuthSuccess} />
+                }
+              />
+
+              {/* Protected Routes */}
+              <Route
+                path="/"
+                element={
+                  user ? <Home /> : <Navigate to="/auth" />
+                }
+              />
+
+              <Route
+                path="/restaurants"
+                element={
+                  user ? <RestaurantList /> : <Navigate to="/auth" />
+                }
+              />
+
+              <Route
+                path="/restaurant/:id"
+                element={
+                  user ? <RestaurantDetail /> : <Navigate to="/auth" />
+                }
+              />
+
+              <Route
+                path="/add-review"
+                element={
+                  user ? <ReviewForm user={user} /> : <Navigate to="/auth" />
+                }
+              />
+
+              {/* NEW: All Reviews Route */}
+              <Route
+                path="/all-reviews"
+                element={
+                  user ? <AllReviews user={user} /> : <Navigate to="/auth" />
+                }
+              />
+
+              <Route
+                path="/my-reviews"
+                element={
+                  user ? <MyReviews user={user} /> : <Navigate to="/auth" />
+                }
+              />
+
+              <Route
+                path="/about"
+                element={
+                  user ? <About /> : <Navigate to="/auth" />
+                }
+              />
+
+              <Route
+                path="/dashboard"
+                element={
+                  user ? <Dashboard user={user} /> : <Navigate to="/auth" />
+                }
+              />
+
+              {/* Catch-all route */}
+              <Route path="*" element={<Navigate to={user ? "/" : "/auth"} />} />
+            </Routes>
+          </div>
+        </div>
+      )}
+
+      {/* If user is not logged in, show routes without the sidebar */}
+      {!user && (
+        <div className="min-vh-100 d-flex justify-content-center align-items-center bg-light">
           <Routes>
-            {/* Public Routes */}
-            <Route 
-              path="/auth" 
-              element={
-                user ? <Navigate to="/dashboard" /> : 
-                <Auth onAuthSuccess={handleAuthSuccess} />
-              } 
+            <Route
+              path="/auth"
+              element={<Auth onAuthSuccess={handleAuthSuccess} />}
             />
-            
-            {/* Protected Routes - Redirect to auth if not logged in */}
-            <Route 
-              path="/" 
-              element={
-                user ? <Home /> : <Navigate to="/auth" />
-              } 
+            <Route
+              path="*"
+              element={<Navigate to="/auth" />}
             />
-            
-            <Route 
-              path="/restaurants" 
-              element={
-                user ? <RestaurantList /> : <Navigate to="/auth" />
-              } 
-            />
-            
-            <Route 
-              path="/restaurant/:id" 
-              element={
-                user ? <RestaurantDetail /> : <Navigate to="/auth" />
-              } 
-            />
-            
-            <Route 
-              path="/add-review" 
-              element={
-                user ? <ReviewForm user={user} /> : <Navigate to="/auth" />
-              } 
-            />
-            
-            {/* NEW: All Reviews Route */}
-            <Route 
-              path="/all-reviews" 
-              element={
-                user ? <AllReviews user={user} /> : <Navigate to="/auth" />
-              } 
-            />
-            
-            <Route 
-              path="/my-reviews" 
-              element={
-                user ? <MyReviews user={user} /> : <Navigate to="/auth" />
-              } 
-            />
-            
-            <Route 
-              path="/about" 
-              element={
-                user ? <About /> : <Navigate to="/auth" />
-              } 
-            />
-            
-            <Route 
-              path="/dashboard" 
-              element={
-                user ? <Dashboard user={user} /> : <Navigate to="/auth" />
-              } 
-            />
-            
-            {/* Catch all route */}
-            <Route path="*" element={<Navigate to={user ? "/" : "/auth"} />} />
           </Routes>
-        </main>
-      </div>
+        </div>
+      )}
     </Router>
   );
 }

@@ -82,7 +82,7 @@ export default function Dashboard({ user }) {
     if (!rating) return null;
     return (
       <span className="text-warning">
-        {"⭐".repeat(Math.round(rating))}
+        {"".repeat(Math.round(rating))}
       </span>
     );
   };
@@ -378,7 +378,7 @@ export default function Dashboard({ user }) {
               {[5, 4, 3, 2, 1].map(rating => (
                 <div key={rating} className="mb-3">
                   <div className="d-flex justify-content-between align-items-center mb-1">
-                    <span className="text-warning small">{"⭐".repeat(rating)}</span>
+                    <span className="text-warning small">{"".repeat(rating)}</span>
                     <small className="text-muted">
                       {stats.ratingDistribution[rating]} 
                       ({stats.totalReviews > 0 ? Math.round((stats.ratingDistribution[rating] / stats.totalReviews) * 100) : 0}%)

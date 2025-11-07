@@ -93,7 +93,7 @@ export default function RestaurantDetail() {
     : 0;
 
   const renderStars = (rating) => {
-    return "⭐".repeat(Math.round(rating));
+    return "".repeat(Math.round(rating));
   };
 
   if (loading) {

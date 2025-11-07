@@ -101,7 +101,7 @@ export default function Home({ user }) {
   };
 
   const renderStars = (rating) => {
-    return "⭐".repeat(Math.round(rating));
+    return "".repeat(Math.round(rating));
   };
 
   const formatDate = (timestamp) => {
@@ -294,7 +294,7 @@ export default function Home({ user }) {
                     />
                     <div className="position-absolute top-0 end-0 m-2">
                       <span className="badge bg-success">
-                        {restaurant.rating} ⭐
+                        {restaurant.rating} 
                       </span>
                     </div>
                   </div>
@@ -341,7 +341,7 @@ export default function Home({ user }) {
                   <div className="card h-100 shadow-sm">
                     <div className="card-body">
                       <div className="text-warning mb-2">
-                        {review.rating && "⭐".repeat(Math.round(review.rating))}
+                        {review.rating && "".repeat(Math.round(review.rating))}
                       </div>
                       <p className="card-text small text-muted mb-3">
                         "{review.comment?.substring(0, 100)}{review.comment?.length > 100 ? '...' : ''}"

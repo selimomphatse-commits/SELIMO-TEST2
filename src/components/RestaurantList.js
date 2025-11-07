@@ -209,8 +209,8 @@ export default function RestaurantList() {
     
     return (
       <>
-        {"⭐".repeat(fullStars)}
-        {halfStar && "⭐"}
+        {"".repeat(fullStars)}
+        {halfStar && ""}
         {"☆".repeat(emptyStars)}
       </>
     );

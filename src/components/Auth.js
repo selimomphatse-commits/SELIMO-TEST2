@@ -22,19 +22,17 @@ export default function Auth({ onAuthSuccess }) {
       } else {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
-        
+
         // Update profile with display name
-        await updateProfile(user, {
-          displayName: displayName
-        });
+        await updateProfile(user, { displayName });
 
         // Create user document in Firestore
         const db = getFirestore();
         await setDoc(doc(db, "users", user.uid), {
           email: user.email,
-          displayName: displayName,
+          displayName,
           createdAt: new Date().toISOString(),
-          role: "user"
+          role: "user",
         });
       }
       onAuthSuccess();
@@ -64,95 +62,89 @@ export default function Auth({ onAuthSuccess }) {
 
   return (
     <div className="auth-container min-vh-100 d-flex align-items-center justify-content-center bg-light">
-      <div className="container">
-        <div className="row justify-content-center">
-          <div className="col-md-6 col-lg-5">
-            <div className="card shadow-lg border-0">
-              <div className="card-body p-5">
-                <div className="text-center mb-4">
-                  <h2 className="card-title fw-bold text-primary">
-                    🍽️ Foodie Reviews
-                  </h2>
-                  <p className="text-muted">
-                    {isLogin ? "Welcome back!" : "Join our food community!"}
-                  </p>
-                </div>
-                
-                {error && (
-                  <div className="alert alert-danger alert-dismissible fade show" role="alert">
-                    {error}
-                    <button type="button" className="btn-close" onClick={() => setError("")}></button>
-                  </div>
-                )}
-                
-                <form onSubmit={handleSubmit}>
-                  {!isLogin && (
-                    <div className="mb-3">
-                      <label className="form-label fw-semibold">Full Name</label>
-                      <input
-                        type="text"
-                        className="form-control form-control-lg"
-                        value={displayName}
-                        onChange={(e) => setDisplayName(e.target.value)}
-                        required
-                        placeholder="Enter your full name"
-                      />
-                    </div>
-                  )}
-                  
-                  <div className="mb-3">
-                    <label className="form-label fw-semibold">Email</label>
-                    <input
-                      type="email"
-                      className="form-control form-control-lg"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      placeholder="Enter your email"
-                    />
-                  </div>
-                  
-                  <div className="mb-4">
-                    <label className="form-label fw-semibold">Password</label>
-                    <input
-                      type="password"
-                      className="form-control form-control-lg"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      required
-                      placeholder="Enter your password"
-                      minLength="6"
-                    />
-                  </div>
-                  
-                  <button 
-                    type="submit" 
-                    className="btn btn-primary btn-lg w-100 py-3 fw-semibold"
-                    disabled={loading}
-                  >
-                    {loading ? (
-                      <>
-                        <span className="spinner-border spinner-border-sm me-2" role="status"></span>
-                        {isLogin ? "Signing In..." : "Creating Account..."}
-                      </>
-                    ) : (
-                      isLogin ? "Sign In" : "Create Account"
-                    )}
-                  </button>
-                </form>
-                
-                <div className="text-center mt-4">
-                  <p className="text-muted">
-                    {isLogin ? "Don't have an account? " : "Already have an account? "}
-                    <button
-                      className="btn btn-link p-0 text-decoration-none fw-semibold"
-                      onClick={() => setIsLogin(!isLogin)}
-                    >
-                      {isLogin ? "Sign Up" : "Sign In"}
-                    </button>
-                  </p>
-                </div>
+      <div className="container p-4" style={{ maxWidth: "400px" }}>
+        <div className="card shadow-lg border-0 rounded-3">
+          <div className="card-body p-4">
+            <h2 className="text-center fw-bold text-primary mb-3">
+              FOODS IN LESOTHO
+            </h2>
+            <p className="text-center mb-4 text-muted">
+              {isLogin ? "Welcome back! Please sign in." : "Join our food community!"}
+            </p>
+
+            {error && (
+              <div className="alert alert-danger alert-dismissible fade show" role="alert">
+                {error}
+                <button type="button" className="btn-close" onClick={() => setError("")}></button>
               </div>
+            )}
+
+            <form onSubmit={handleSubmit}>
+              {!isLogin && (
+                <div className="mb-3">
+                  <label className="form-label fw-semibold">Full Name</label>
+                  <input
+                    type="text"
+                    className="form-control form-control-lg"
+                    placeholder="Enter your full name"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    required
+                  />
+                </div>
+              )}
+
+              <div className="mb-3">
+                <label className="form-label fw-semibold">Email</label>
+                <input
+                  type="email"
+                  className="form-control form-control-lg"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-semibold">Password</label>
+                <input
+                  type="password"
+                  className="form-control form-control-lg"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="btn btn-primary w-100 mb-3"
+                disabled={loading}
+              >
+                {loading ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                    {isLogin ? "Signing In..." : "Creating Account..."}
+                  </>
+                ) : (
+                  isLogin ? "Sign In" : "Create Account"
+                )}
+              </button>
+            </form>
+
+            <div className="text-center mt-3">
+              <p className="mb-0">
+                {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
+                <button
+                  className="btn btn-link p-0 text-decoration-none fw-semibold"
+                  onClick={() => setIsLogin(!isLogin)}
+                >
+                  {isLogin ? "Sign Up" : "Sign In"}
+                </button>
+              </p>
             </div>
           </div>
         </div>
